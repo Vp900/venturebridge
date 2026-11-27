@@ -170,7 +170,23 @@ export function PublicLayout() {
           <div>
             <div className="font-semibold">Social</div>
             <p className="mt-3 text-sm text-white/70">LinkedIn · X · Instagram · YouTube (demo links)</p>
-            <p className="mt-4 text-xs text-white/50">© 2026 VentureBridge. Prototype for demonstration.</p>
+          </div>
+        </div>
+        {/* Copyright & Credit Bar */}
+        <div className="border-t border-white/10 px-4 py-5">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <p className="text-sm text-white/60">© {new Date().getFullYear()} VentureBridge. All rights reserved.</p>
+            <p className="text-sm text-white/60">
+              Developed &amp; Designed by{" "}
+              <a
+                href="https://svmitsolutions.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white hover:text-indigo-300 transition-colors"
+              >
+                SVM IT Solutions
+              </a>
+            </p>
           </div>
         </div>
       </footer>
