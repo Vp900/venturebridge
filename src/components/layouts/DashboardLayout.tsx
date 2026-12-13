@@ -154,8 +154,8 @@ export function DashboardLayout({ role }: { role: "pitcher" | "investor" | "busi
               </div>
             </div>
             <div className="mt-2">
-              <Badge tone={role === "admin" ? "violet" : "amber"}>
-                {role === "admin" ? "Full Platform Access" : "Demo session"}
+              <Badge tone={role === "admin" ? "violet" : "green"}>
+                {role === "admin" ? "Full Platform Access" : "Active Workspace"}
               </Badge>
             </div>
           </div>

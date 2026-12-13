@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import type { Idea } from "../types";
 import { inr } from "../lib/format";
 import { useStore } from "../lib/store";
-import { Badge, Button, Card, DemoTag } from "./ui";
+import { Badge, Button, Card } from "./ui";
 
 const HD_FALLBACK_IDEA =
   "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85";
@@ -28,7 +28,7 @@ export function IdeaCard({ idea, href }: { idea: Idea; href?: string }) {
         <div className="absolute inset-0 bg-gradient-to-t from-navy/50 via-transparent to-transparent" />
         <div className="absolute left-3 top-3 flex gap-2">
           <Badge tone="blue">{idea.category}</Badge>
-          <DemoTag />
+          <Badge tone="slate">{idea.stage}</Badge>
         </div>
         {currentUser ? (
           <button

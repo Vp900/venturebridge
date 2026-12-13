@@ -7,6 +7,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute";
 import { Home } from "./pages/public/Home";
 import { ExploreIdeas, IdeaDetail, InvestorDirectory, BusinessDirectory, PersonProfile } from "./pages/public/Marketplace";
 import { About, HowItWorks, PricingPage, Legal } from "./pages/public/StaticPages";
+import { DocumentsPage } from "./pages/public/DocumentsPage";
 
 // Auth pages
 import { Login, Register, PostLogin } from "./pages/auth/Auth";
@@ -59,6 +60,7 @@ export default function App() {
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="pricing" element={<PricingPage />} />
           <Route path="about" element={<About />} />
+          <Route path="documents" element={<DocumentsPage />} />
           <Route path="privacy" element={<Legal kind="privacy" />} />
           <Route path="terms" element={<Legal kind="terms" />} />
           <Route path="help" element={<Legal kind="help" />} />

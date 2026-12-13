@@ -14,7 +14,7 @@ import {
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { IdeaCard } from "../../components/IdeaCard";
-import { Badge, Button, Card, DemoTag } from "../../components/ui";
+import { Badge, Button, Card } from "../../components/ui";
 import { roleLabel } from "../../lib/format";
 import { useStore } from "../../lib/store";
 
@@ -63,24 +63,24 @@ export function Home() {
 
   const faqs = [
     [
-      "Is this a live investment platform?",
-      "No. VentureBridge is a frontend prototype with dummy data. No payments, banking or live funding happen here.",
+      "How does VentureBridge work?",
+      "VentureBridge connects Pitchers, Investors, and Established Businesses in one structured ecosystem to pitch ideas, explore deals, and launch pilots.",
     ],
     [
       "Who can join?",
-      "Pitchers, investors, established business owners, and super admins — each with a dedicated dashboard.",
+      "Pitchers, investors, established business owners, and super admins — each with a dedicated role-based dashboard.",
     ],
     [
       "How does three-way matching work?",
-      "We compare industry, location and stated interests using simple demo logic and show a compatibility score.",
+      "We compare industry, location, and stated preferences to highlight high-compatibility matches across founders, investors, and enterprises.",
     ],
     [
       "Can I use Voice Search?",
       "Yes! Click the microphone icon inside the header search bar to search ideas, investors, or industries by voice.",
     ],
     [
-      "Can I try all 4 dashboards?",
-      "Yes. Go to Login and click any of the 4 role cards: Super Admin, Investor, Pitcher, or Business Owner.",
+      "How do I get started?",
+      "Click Get Started to register your role (Pitcher, Investor, or Business Owner) and access your dedicated workspace.",
     ],
   ];
 
@@ -129,8 +129,8 @@ export function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-8 md:grid-cols-2 md:py-12">
           <div>
             <div className="hero-stagger mb-4 flex flex-wrap items-center gap-2">
-              <Badge tone="violet">4-Dashboard Collaboration OS</Badge>
-              <DemoTag />
+              <Badge tone="violet">Pitch · Connect · Grow</Badge>
+              <Badge tone="blue">4-Role Ecosystem</Badge>
             </div>
             <h1 className="hero-stagger text-3xl font-extrabold tracking-tight text-navy sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[1.08]">
               Where Ideas Meet{" "}
@@ -417,14 +417,14 @@ export function Home() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:grid-cols-3 lg:grid-cols-5">
           {[
             ["Registered members", "148"],
-            ["Business ideas", "20+"],
-            ["Investors", "12"],
-            ["Established businesses", "12"],
-            ["Connections created", "86"],
+            ["Business ideas", String(ideas.length)],
+            ["Investors", String(users.filter((u) => u.role === "investor").length)],
+            ["Established businesses", String(users.filter((u) => u.role === "business").length)],
+            ["Industry categories", String(categories.length)],
           ].map(([k, v]) => (
             <div key={k} className="gsap-card text-center">
               <div className="text-3xl font-extrabold text-white md:text-4xl">{v}</div>
-              <div className="mt-1 text-xs text-white/60">{k} · demo</div>
+              <div className="mt-1 text-xs text-white/60">{k}</div>
             </div>
           ))}
         </div>
@@ -460,7 +460,7 @@ export function Home() {
       <section className="gsap-reveal bg-white py-8">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="text-2xl font-extrabold md:text-3xl">Pricing preview</h2>
-          <p className="mt-2 text-sm text-muted">Dummy INR prices. Selection is simulated — no payment gateway.</p>
+          <p className="mt-2 text-sm text-muted">Transparent INR plans for founders, investors, and businesses.</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ["Free", "₹0", "Browse, 1 idea or requirement, basic matching"],

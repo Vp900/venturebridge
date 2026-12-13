@@ -2,7 +2,7 @@ import { LayoutGrid, List } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { IdeaCard } from "../../components/IdeaCard";
-import { Badge, Button, Card, DemoTag, Empty, Input, PageHeader, Select } from "../../components/ui";
+import { Badge, Button, Card, Empty, Input, PageHeader, Select } from "../../components/ui";
 import { inr, roleLabel } from "../../lib/format";
 import { useStore } from "../../lib/store";
 import type { Idea } from "../../types";
@@ -47,7 +47,7 @@ export function ExploreIdeas() {
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <PageHeader title="Explore ideas" subtitle="Searchable marketplace of dummy business ideas. Not an investment offer." />
+      <PageHeader title="Explore ideas" subtitle="Discover vetted startup pitches, innovations, and pilot-ready ventures." />
       <Card className="mb-6 grid gap-3 md:grid-cols-6">
         <Input placeholder="Search ideas, cities, keywords" value={q} onChange={(e) => set("q", e.target.value)} className="md:col-span-2" />
         <Select value={category} onChange={(e) => set("category", e.target.value)}>
@@ -72,7 +72,7 @@ export function ExploreIdeas() {
         </div>
       </Card>
       <div className="mb-4 flex items-center justify-between text-sm">
-        <span className="text-muted">{filtered.length} ideas · demo</span>
+        <span className="text-muted">{filtered.length} ideas</span>
         <div className="flex gap-2">
           <Button variant={grid ? "primary" : "outline"} onClick={() => setGrid(true)}>
             <LayoutGrid className="h-4 w-4" />
@@ -141,7 +141,6 @@ export function IdeaDetail() {
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <Badge tone="blue">{idea.category}</Badge>
         <Badge>{idea.stage}</Badge>
-        <DemoTag />
       </div>
       <h1 className="mt-3 text-3xl font-extrabold">{idea.title}</h1>
       <p className="mt-2 text-muted">{idea.shortDescription}</p>
@@ -205,7 +204,7 @@ export function InvestorDirectory() {
   });
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <PageHeader title="Investor directory" subtitle="Dummy investor profiles. Interest ranges are illustrative." />
+      <PageHeader title="Investor directory" subtitle="Connect with active angel investors, syndicates, and strategic funds." />
       <div className="mb-5 grid gap-3 md:grid-cols-3">
         <Input placeholder="Search name or city" value={q} onChange={(e) => setQ(e.target.value)} />
         <Select value={industry} onChange={(e) => setIndustry(e.target.value)}>
@@ -257,7 +256,7 @@ export function BusinessDirectory() {
   });
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <PageHeader title="Established businesses" subtitle="Companies looking for ideas and collaboration. Demo profiles." />
+      <PageHeader title="Established businesses" subtitle="Enterprises looking for startup pilots, innovation, and strategic partnerships." />
       <div className="mb-5 grid gap-3 md:grid-cols-2">
         <Input placeholder="Search companies" value={q} onChange={(e) => setQ(e.target.value)} />
         <Select value={industry} onChange={(e) => setIndustry(e.target.value)}>
@@ -303,7 +302,6 @@ export function PersonProfile({ role }: { role: "investor" | "business" | "pitch
         <div className="flex-1">
           <div className="flex flex-wrap gap-2">
             <Badge>{roleLabel(user.role)}</Badge>
-            <DemoTag />
             {user.verified.map((v) => (
               <Badge key={v} tone="green">
                 {v}

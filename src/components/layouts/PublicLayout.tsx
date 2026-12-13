@@ -30,13 +30,13 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen bg-canvas">
       <div className="bg-navy px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-white/85">
-        VentureBridge · 4-Role Ecosystem (Super Admin · Investor · Pitcher · Business) · Prototype Demo
+        VentureBridge · Pitch · Connect · Grow — Bridging Ideas, Investors and Opportunities
       </div>
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-2xs backdrop-blur">
-        {/* Balanced 3-column header: Logo left, Long SearchBar centered, Auth right */}
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 md:gap-8">
+        {/* Balanced 3-column header: Large Logo left, Long SearchBar centered, Auth right */}
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-2 md:gap-8">
           <Link to="/" className="shrink-0">
-            <Logo />
+            <Logo className="h-14 sm:h-16 md:h-20" />
           </Link>
 
           {/* Centered long search bar with voice search */}
@@ -144,9 +144,9 @@ export function PublicLayout() {
       <footer className="mt-8 border-t border-slate-200 bg-navy text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4">
           <div>
-            <Logo light />
+            <Logo light className="h-16" />
             <p className="mt-3 text-sm text-white/70">
-              Where Ideas Meet Capital &amp; Businesses. A demo ecosystem for pitchers, investors, established companies, and super admins.
+              Pitch · Connect · Grow — Bridging Ideas, Investors and Opportunities across India&apos;s unified 4-role startup ecosystem.
             </p>
           </div>
           <div>
@@ -156,6 +156,7 @@ export function PublicLayout() {
               <Link to="/how-it-works" className="hover:text-white">How it works</Link>
               <Link to="/pricing" className="hover:text-white">Pricing</Link>
               <Link to="/explore-ideas" className="hover:text-white">Explore ideas</Link>
+              <Link to="/documents" className="hover:text-white">Documentation</Link>
             </div>
           </div>
           <div>
@@ -168,8 +169,22 @@ export function PublicLayout() {
             </div>
           </div>
           <div>
-            <div className="font-semibold">Social</div>
-            <p className="mt-3 text-sm text-white/70">LinkedIn · X · Instagram · YouTube (demo links)</p>
+            <div className="font-semibold">Connect</div>
+            <div className="mt-3 flex flex-wrap gap-3 text-sm text-white/70">
+              <a href="#" className="hover:text-white">LinkedIn</a>
+              <span>·</span>
+              <a href="#" className="hover:text-white">X</a>
+              <span>·</span>
+              <a href="#" className="hover:text-white">Instagram</a>
+              <span>·</span>
+              <a href="#" className="hover:text-white">YouTube</a>
+            </div>
+            <p className="mt-3 text-xs text-white/60">
+              info@venturebridgly.com · +91 9004207813
+            </p>
+            <p className="mt-1 text-xs text-white/50">
+              Maharishi Nagar, IIM Road, Lucknow, UP – 226013
+            </p>
           </div>
         </div>
         {/* Copyright & Credit Bar */}

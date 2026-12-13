@@ -318,9 +318,8 @@ export function SubscriptionPage() {
 }
 
 export function SettingsPage() {
-  const { currentUser, updateUser, logout, resetDemo } = useStore();
+  const { currentUser, updateUser, logout } = useStore();
   const nav = useNavigate();
-  const [confirm, setConfirm] = useState(false);
   if (!currentUser) return null;
   return (
     <div>
@@ -334,31 +333,14 @@ export function SettingsPage() {
         </Field>
         <Button
           variant="danger"
-          onClick={() => {
-            logout();
+          onClick={async () => {
+            await logout();
             nav("/");
           }}
         >
           Logout
         </Button>
-        <Button variant="outline" onClick={() => setConfirm(true)}>
-          Reset all demo data
-        </Button>
       </Card>
-      <Modal open={confirm} title="Reset demo data?" onClose={() => setConfirm(false)}>
-        <p className="text-sm text-muted">This restores original dummy records in localStorage.</p>
-        <Button
-          className="mt-4"
-          variant="danger"
-          onClick={() => {
-            resetDemo();
-            setConfirm(false);
-            nav("/");
-          }}
-        >
-          Reset
-        </Button>
-      </Modal>
     </div>
   );
 }
@@ -374,7 +356,7 @@ export function VerificationPage() {
   ] as const;
   return (
     <div>
-      <PageHeader title="Verification & trust" subtitle="No identity documents are collected in this demo. Checklists are illustrative." />
+      <PageHeader title="Verification & trust" subtitle="Complete your verification steps to build trust across the VentureBridge network." />
       <Card className="space-y-3">
         {checks.map(([id, label]) => (
           <div key={id} className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2">
@@ -384,8 +366,8 @@ export function VerificationPage() {
         ))}
       </Card>
       <Card className="mt-4">
-        <div className="font-semibold">Verified documents</div>
-        <p className="text-sm text-muted">Placeholder only — PAN / GST / CIN uploads are disabled in the prototype.</p>
+        <div className="font-semibold">Document Verification</div>
+        <p className="text-sm text-muted">For PAN / GST / CIN verification, please contact our support team at info@venturebridgly.com.</p>
       </Card>
     </div>
   );
