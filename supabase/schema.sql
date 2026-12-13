@@ -171,8 +171,11 @@ create policy "Authenticated manage notifications" on public.notifications for a
 create policy "Authenticated manage reports" on public.reports for all using (auth.role() = 'authenticated');
 
 -- Anyone can submit the Contact Us form
-create policy "Anyone can submit contact inquiry" on public.contact_messages for insert with check (true);
-create policy "Admins read contact inquiries" on public.contact_messages for select using (
+grant insert on public.contact_messages to anon, authenticated;
+drop policy if exists "Anyone can submit contact inquiry" on public.contact_messages;
+create policy "Anyone can submit contact inquiry" on public.contact_messages for insert to anon, authenticated with check (true);
+drop policy if exists "Admins read contact inquiries" on public.contact_messages;
+create policy "Admins read contact inquiries" on public.contact_messages for select to authenticated using (
   exists (select 1 from public.profiles where id = auth.uid() and role = 'admin')
 );
 

@@ -324,19 +324,26 @@ function ContactPage() {
 
     setSubmitting(true);
     try {
-      if (isSupabaseConfigured && supabase) {
-        const { error } = await supabase.from("contact_messages").insert({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          role: form.role,
-          subject: form.subject.trim() || "Website Inquiry",
-          message: form.message.trim(),
-        });
-        if (error) throw error;
+      if (!isSupabaseConfigured || !supabase) {
+        toast.push("error", "Supabase keys are not configured in this build. Please check /documents.");
+        return;
       }
-      toast.push("success", "Thank you! Your message has been sent to our team.");
+      const { error } = await supabase.from("contact_messages").insert({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        role: form.role,
+        subject: form.subject.trim() || "Website Inquiry",
+        message: form.message.trim(),
+      });
+      if (error) {
+        console.error("Supabase contact insert error:", error);
+        toast.push("error", `Database error: ${error.message}`);
+        return;
+      }
+      toast.push("success", "Thank you! Your message has been saved and sent to our team.");
       setForm({ name: "", email: "", role: "Pitcher", subject: "", message: "" });
-    } catch {
+    } catch (err) {
+      console.error("Contact submit error:", err);
       toast.push("error", "Could not submit online right now. Please email us at info@venturebridgly.com.");
     } finally {
       setSubmitting(false);
